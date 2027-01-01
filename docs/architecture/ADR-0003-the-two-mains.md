@@ -8,8 +8,8 @@
   a verdict on **two pinned commits**, `3c76fd2` against `5005039`. **It endorses
   nothing stacked behind G.**
 - **Two owner questions were open when this record was written. Both were
-  closed by the owner on 2027-01-01** (ruling given in the PM chair's own chat,
-  option A of the PM decision brief of that date). The text below the status
+  closed by the owner on 2027-01-01** (ruling given in the PM chair's own chat;
+  the two rulings are spelled out in items 1 and 2). The text below the status
   block is the record as measured on 2026-11-21 and is left unchanged; where it
   marks these two items as open or **OWNER'S**, this paragraph supersedes it.
   1. **`securefs.py` / `publisher_root.py`** — **closed: they stay out of the
@@ -18,10 +18,13 @@
      carries them is still not a candidate base (§6 and the inventory's §I6)
      until the owner makes a new, explicit decision to adopt them.
   2. **`NEXT_CHAT.md` and the role/handoff prompts** — **closed: not tracked.**
-     Briefs and handoff prompts stay local-only, and `NEXT_CHAT.md` is never
-     created, as `AGENTS.md` sections 1 and 3 already say and
-     `tests/test_no_next_chat.py` enforces. This settles the **OWNER'S** marks
-     in the inventory's §I1.
+     Briefs and handoff prompts stay local-only (`AGENTS.md` section 1,
+     `CLAUDE.md` "Keep context small"; `tests/test_public_tree.py` keeps
+     `docs/pm/` out of the tracked tree), and `NEXT_CHAT.md` is never created
+     (`AGENTS.md` section 3, enforced by `tests/test_no_next_chat.py`). This
+     settles the **OWNER'S** marks in the inventory's §I1. It also supersedes
+     the inventory's "carries mechanically" for the 46 `docs/pm/` files in the
+     "O-only documents" row: they are not carried into the tracked tree.
 - **Where the canonical line lives** — which remote, and what becomes of O's
   `origin/main` — has not been asked and is not answered here. The inventory
   lists the facts the owner will need and **proposes no push, force-push or
