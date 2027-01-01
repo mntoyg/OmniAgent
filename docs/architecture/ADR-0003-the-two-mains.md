@@ -7,14 +7,21 @@
 - **The condition on A stands and is part of the ruling as recorded here:** A is
   a verdict on **two pinned commits**, `3c76fd2` against `5005039`. **It endorses
   nothing stacked behind G.**
-- **Two owner questions remain open, and nothing in the inventory assumes an
-  answer to either:**
-  1. **`securefs.py` / `publisher_root.py`** — whether they are the parked
-     `secure_search.py` work resumed. Until the owner rules, **every branch that
-     carries them is treated as not a candidate base** (§6 and the inventory's
-     §I6).
-  2. **`NEXT_CHAT.md` and the role/handoff prompts** — whether they are tracked
-     at all. Marked **OWNER'S** in the inventory's §I1.
+- **Two owner questions were open when this record was written. Both were
+  closed by the owner on 2027-01-01** (ruling given in the PM chair's own chat,
+  option A of the PM decision brief of that date). The text below the status
+  block is the record as measured on 2026-11-21 and is left unchanged; where it
+  marks these two items as open or **OWNER'S**, this paragraph supersedes it.
+  1. **`securefs.py` / `publisher_root.py`** — **closed: they stay out of the
+     tree.** Neither file is on `integration/canonical-20261122` (MEASURED
+     2027-01-01 at `980a857`). They are not adopted, and every branch that
+     carries them is still not a candidate base (§6 and the inventory's §I6)
+     until the owner makes a new, explicit decision to adopt them.
+  2. **`NEXT_CHAT.md` and the role/handoff prompts** — **closed: not tracked.**
+     Briefs and handoff prompts stay local-only, and `NEXT_CHAT.md` is never
+     created, as `AGENTS.md` sections 1 and 3 already say and
+     `tests/test_no_next_chat.py` enforces. This settles the **OWNER'S** marks
+     in the inventory's §I1.
 - **Where the canonical line lives** — which remote, and what becomes of O's
   `origin/main` — has not been asked and is not answered here. The inventory
   lists the facts the owner will need and **proposes no push, force-push or
