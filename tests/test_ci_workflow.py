@@ -213,6 +213,32 @@ def test_the_checkout_token_is_not_left_in_the_work_tree() -> None:
     assert checkouts_that_keep_credentials(mutated("persist-credentials: false", "x: y")) == 1
 
 
+def checkouts_without_full_history(text: str) -> int:
+    """Checkout steps that do not ask for every commit (``fetch-depth: 0``)."""
+    steps = re.split(r"(?m)^ {6}- ", text.replace("\r\n", "\n"))
+    return sum(
+        "actions/checkout@" in step and not re.search(r"(?m)^ {10}fetch-depth: 0\s*$", step)
+        for step in steps
+    )
+
+
+def test_every_checkout_that_runs_pytest_fetches_the_full_history() -> None:
+    """tests/test_tool_endings.py needs an old commit and skips itself at the default depth 1."""
+    text = WORKFLOW.read_text(encoding="utf-8")
+    checkouts = text.count("actions/checkout@")
+
+    assert checkouts == len(EXPECTED_JOBS), "each job has exactly one checkout"
+    assert checkouts_without_full_history(text) == 0
+    # Each job is caught on its own: shallow the first checkout, then the second.
+    for index in range(checkouts):
+        parts = text.split("fetch-depth: 0")
+        assert len(parts) == checkouts + 1
+        shallow = parts[0]
+        for position, part in enumerate(parts[1:]):
+            shallow += ("fetch-depth: 1" if position == index else "fetch-depth: 0") + part
+        assert checkouts_without_full_history(shallow) == 1, index
+
+
 def test_workflow_event_reader_finds_pull_request_target_with_crlf() -> None:
     text = "on:\r\n  pull_request_target: # untrusted event\r\n    types: [opened]\r\n"
 

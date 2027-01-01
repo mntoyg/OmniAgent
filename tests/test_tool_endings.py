@@ -812,6 +812,24 @@ CHANGED_ON_PURPOSE = {
     ]
 }
 
+if os.name != "nt":
+    # POSIX only: a name over NAME_MAX fails with ENAMETOOLONG there, and a3bc2b9 made
+    # ``Workspace.resolve`` turn that into the refusal ``Error: no such file: <name>`` for all four
+    # path tools. f158116 said ``could not read/list/inspect '<name>'``, and ``search_text`` let
+    # the ``OSError`` reach the crash catch. Windows reads the same name as absent and its text
+    # has not changed, so no entry is added there: ``test_a_real_over_long_name_on_windows_...``
+    # pins what it says. Each entry must stay an ``Error: `` text for the loop in the test below.
+    CHANGED_ON_PURPOSE |= {
+        entry
+        for name in ("x" * 300, "x" * 999)
+        for entry in (
+            ("read_file", name),
+            ("list_directory", name),
+            ("file_info", name),
+            ("search_text", json.dumps({"query": "a", "path": name})),
+        )
+    }
+
 _OLD_RUNNER = r"""
 import json, sys
 from pathlib import Path

@@ -10,6 +10,9 @@ Version `0.1.0` is the first release. The entries below summarize the integratio
 - `scripts/eval_bank.py` loads and checks a local evaluation bank against a pinned SHA-256 before it parses anything. The bank itself is not published.
 - `README.md` is reorganised for first-time readers: highlights, a quick start, a documentation index and contributing links come first; the dataset and fine-tuning workflows moved under "For maintainers".
 
+### Changed
+- On Linux and macOS, a file name longer than the filesystem allows (over 255 bytes) is now the refusal `Error: no such file: <name>` for `read_file`, `list_directory`, `file_info` and `search_text`. Before, the first three said `Error: could not read/list/inspect '<name>'`, and `search_text` showed an uncaught `OSError` text that carried the absolute workspace path; it no longer does. Windows is unchanged: it already reads such a name as absent.
+
 ### Security
 - The optional training extra pins Transformers to the Dependabot-patched version `5.25.0`.
 
